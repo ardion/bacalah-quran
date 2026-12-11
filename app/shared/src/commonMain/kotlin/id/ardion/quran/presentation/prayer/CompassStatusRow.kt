@@ -35,44 +35,47 @@ internal fun CompassStatusRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        when {
-            !compass.isAvailable -> StatusChip(
-                icon = Icons.Default.Info,
-                iconTint = Color.White.copy(alpha = 0.9f),
-                text = stringResource(Res.string.compass_unavailable),
-                textColor = Color.White.copy(alpha = 0.9f),
-                background = Color.White.copy(alpha = 0.15f)
-            )
-            compass.accuracy < RELIABLE_SENSOR_ACCURACY -> StatusChip(
-                icon = Icons.Default.Sync,
-                iconTint = QiblaWarningIcon,
-                text = stringResource(Res.string.lbl_calibration_instruction),
-                textColor = QiblaWarningText,
-                background = QiblaWarningBackground,
-                bold = true,
-                onClick = onCalibrateClick
-            )
-            !compass.isFlat -> StatusChip(
-                icon = Icons.Default.ScreenRotation,
-                iconTint = Color.White.copy(alpha = 0.9f),
-                text = stringResource(Res.string.lbl_how_to_use_title),
-                textColor = Color.White.copy(alpha = 0.9f),
-                background = Color.White.copy(alpha = 0.15f)
-            )
-            else -> Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(vertical = 4.dp)
-            ) {
-                Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(QiblaSuccess))
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(Res.string.lbl_how_to_use_step),
-                    color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium
+        Box(modifier = Modifier.weight(1f, fill = false)) {
+            when {
+                !compass.isAvailable -> StatusChip(
+                    icon = Icons.Default.Info,
+                    iconTint = Color.White.copy(alpha = 0.9f),
+                    text = stringResource(Res.string.compass_unavailable),
+                    textColor = Color.White.copy(alpha = 0.9f),
+                    background = Color.White.copy(alpha = 0.15f)
                 )
+                compass.accuracy < RELIABLE_SENSOR_ACCURACY -> StatusChip(
+                    icon = Icons.Default.Sync,
+                    iconTint = QiblaWarningIcon,
+                    text = stringResource(Res.string.lbl_calibration_instruction),
+                    textColor = QiblaWarningText,
+                    background = QiblaWarningBackground,
+                    bold = true,
+                    onClick = onCalibrateClick
+                )
+                !compass.isFlat -> StatusChip(
+                    icon = Icons.Default.ScreenRotation,
+                    iconTint = Color.White.copy(alpha = 0.9f),
+                    text = stringResource(Res.string.lbl_how_to_use_title),
+                    textColor = Color.White.copy(alpha = 0.9f),
+                    background = Color.White.copy(alpha = 0.15f)
+                )
+                else -> Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(vertical = 4.dp)
+                ) {
+                    Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(QiblaSuccess))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(Res.string.lbl_how_to_use_step),
+                        color = Color.White.copy(alpha = 0.85f),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
             }
         }
+        Spacer(modifier = Modifier.width(8.dp))
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -92,7 +95,9 @@ internal fun CompassStatusRow(
                 text = stringResource(Res.string.how_to_use_btn),
                 color = IslamicGold,
                 fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                softWrap = false
             )
         }
     }
