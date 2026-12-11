@@ -31,7 +31,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import bacalah.app.shared.generated.resources.Res
-import bacalah.app.shared.generated.resources.reminder_adzan_credit
 import bacalah.app.shared.generated.resources.reminder_enable_hint
 import bacalah.app.shared.generated.resources.reminder_exact_alarm_action
 import bacalah.app.shared.generated.resources.reminder_exact_alarm_dialog_body
@@ -114,7 +113,6 @@ fun ReminderSettingsCard(viewModel: ReminderSettingsViewModel) {
                     )
                 }
                 if (!state.canScheduleExact) ExactAlarmWarning(onAction = viewModel::openExactAlarmSettings)
-                HintText(stringResource(Res.string.reminder_adzan_credit))
             }
         }
     }

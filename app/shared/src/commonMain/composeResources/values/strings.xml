@@ -80,7 +80,6 @@
     <string name="reminder_exact_alarm_dialog_body">Supaya notifikasi dan azan berbunyi tepat saat masuk waktu sholat, nyalakan "Alarm &amp; pengingat" untuk Bacalah di halaman berikutnya.</string>
     <string name="reminder_exact_alarm_dialog_confirm">Buka pengaturan</string>
     <string name="reminder_exact_alarm_dialog_dismiss">Nanti saja</string>
-    <string name="reminder_adzan_credit">Suara azan: Aaqib Azeez, CC BY-SA 4.0</string>
     <string name="prayer_source_kemenag">Sumber: Kemenag RI (Bimas Islam)</string>
     <string name="prayer_source_calculated">Perkiraan perhitungan, bukan jadwal resmi Kemenag</string>
     <string name="date_format">%1$d %2$s %3$d</string>
