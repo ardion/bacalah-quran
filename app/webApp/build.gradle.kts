@@ -27,6 +27,7 @@ kotlin {
             implementation(project(":app:shared"))
             implementation(libs.koinCore)
             implementation(libs.compose.ui)
+            implementation(libs.androidx.navigationCompose)
         }
     }
 }

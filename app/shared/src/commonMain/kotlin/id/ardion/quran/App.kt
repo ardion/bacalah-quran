@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -30,7 +31,7 @@ import org.koin.compose.viewmodel.koinViewModel
 private const val SPLASH_DURATION_MS = 700L
 
 @Composable
-fun App() {
+fun App(onNavHostReady: suspend (NavController) -> Unit = {}) {
     BacalahTheme {
         var isSplashVisible by remember { mutableStateOf(!hasNativeSplashScreen) }
         LaunchedEffect(Unit) {
@@ -45,14 +46,15 @@ fun App() {
                 SplashScreen()
             }
             AnimatedVisibility(visible = !isSplashVisible, enter = fadeIn(), exit = fadeOut()) {
-                AppNavHost(rememberNavController())
+                AppNavHost(rememberNavController(), onNavHostReady)
             }
         }
     }
 }
 
 @Composable
-private fun AppNavHost(navController: NavHostController) {
+private fun AppNavHost(navController: NavHostController, onNavHostReady: suspend (NavController) -> Unit) {
+    LaunchedEffect(navController) { onNavHostReady(navController) }
     NavHost(navController = navController, startDestination = NavRoute.Dashboard) {
         composable<NavRoute.Dashboard> {
             val homeViewModel: HomeViewModel = koinViewModel()
